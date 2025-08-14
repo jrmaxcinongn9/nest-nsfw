@@ -1,0 +1,16 @@
+syntax = "proto3";
+
+package nsfw;
+
+service NSFWService {
+  rpc CheckNSFW (ImageRequest) returns (NSFWResponse);
+}
+
+message ImageRequest {
+  bytes image_data = 1;
+}
+
+message NSFWResponse {
+  float nsfw_score = 1;
+  bool is_nsfw = 2;
+}
